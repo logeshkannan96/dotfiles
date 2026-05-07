@@ -1,0 +1,13 @@
+[difftool "sourcetree"]
+	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+	path = 
+[mergetool "sourcetree"]
+	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	trustExitCode = true
+[commit]
+	template = /Users/logesh/.stCommitMsg
+[alias]
+  wt-new = "!f() { git fetch origin && git worktree add -b \"$1\" \"../$1\" \"${2:-origin/main}\" && code \"../$1\"; }; f"
+  wt-rm  = "!f() { git worktree remove \"../$1\" && git branch -d \"$1\"; }; f"
+  wt-ls = worktree list
+  s = status
